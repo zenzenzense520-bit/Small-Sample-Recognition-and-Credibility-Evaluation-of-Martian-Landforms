@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mars-fewshot"
+version = "0.1.0"
+description = "Reproducible few-shot Mars geomorphology experiments under scene-level domain shift."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+data = [
+    "pandas>=2.1",
+    "pyarrow>=14",
+]
+ml = [
+    "numpy>=1.26",
+    "Pillow>=10",
+    "scikit-learn>=1.4",
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+[project.scripts]
+marsfewshot = "marsfewshot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
